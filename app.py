@@ -2,7 +2,7 @@ from sqlalchemy import create_engine, func
 from sqlalchemy.orm import sessionmaker
 from models import WeatherData, Precipitation
 
-DATABASE_URI = 'postgresql://user:password@localhost:5433/weather_db'
+DATABASE_URI = 'mysql+pymysql://user:password@localhost:3307/weather_db'
 engine = create_engine(DATABASE_URI)
 Session = sessionmaker(bind=engine)
 session = Session()

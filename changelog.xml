@@ -21,4 +21,31 @@
         </createTable>
     </changeSet>
 
+    <changeSet id="2" author="Den">
+        <createTable tableName="precipitations">
+            <column name="id" type="int" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="weather_data_id" type="int">
+                <constraints nullable="false" foreignKeyName="fk_weather_precip" referencedTableName="weather_data" referencedColumnNames="id"/>
+            </column>
+            <column name="precip_mm" type="float"/>
+            <column name="precip_in" type="float"/>
+            <column name="should_go_out" type="boolean"/>
+        </createTable>
+
+        <sql>
+            INSERT INTO precipitations (weather_data_id, precip_mm, precip_in, should_go_out)
+            SELECT 
+                id, 
+                precip_mm, 
+                precip_in, 
+                CASE WHEN precip_mm > 0.5 THEN FALSE ELSE TRUE END
+            FROM weather_data;
+        </sql>
+
+        <dropColumn tableName="weather_data" columnName="precip_mm"/>
+        <dropColumn tableName="weather_data" columnName="precip_in"/>
+    </changeSet>
+
 </databaseChangeLog>
